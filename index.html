@@ -1,0 +1,618 @@
+cat > /home/claude/salsa.html << 'ENDDOC'
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salsa Brasileira | Restaurante Self-Service – Teresópolis RJ</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --vd:#1B4332;--vm:#2D6A4F;--vv:#52B788;--vl:#8DC63F;
+  --vc:#D8F3DC;--bg:#F5F0E8;--bge:#EAE3D2;--br:#FFFFFF;
+  --gz:#6B7280;--gb:#D1D5DB;--tx:#1A2E1A;
+  --sh:0 4px 24px rgba(27,67,50,.12);--shh:0 8px 32px rgba(27,67,50,.22);
+  --rd:18px;--rs:10px;--tr:.3s cubic-bezier(.4,0,.2,1)
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;color:var(--tx);background:var(--bg);overflow-x:hidden}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;width:100%;z-index:1000;background:rgba(245,240,232,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(141,198,63,.25);transition:var(--tr)}
+.navbar.scrolled{box-shadow:var(--sh)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:46px;height:46px;border-radius:12px;background:var(--vd);display:flex;align-items:center;justify-content:center;font-size:24px}
+.logo-text strong{display:block;font-size:16px;font-weight:800;color:var(--vd);line-height:1.1}
+.logo-text span{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--vl)}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{text-decoration:none;padding:8px 13px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--vd);transition:var(--tr)}
+.nav-links a:hover{background:var(--vc);color:var(--vd)}
+.nav-links .btn-wpp{background:#25D366;color:#fff;padding:9px 18px;border-radius:10px;display:flex;align-items:center;gap:6px;font-weight:600}
+.nav-links .btn-wpp:hover{background:#1ebe5a;color:#fff;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:26px;height:2.5px;background:var(--vd);border-radius:2px;transition:var(--tr)}
+.hamburger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--gb);padding:16px 20px 24px;z-index:999;box-shadow:var(--sh);flex-direction:column;gap:4px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{text-decoration:none;padding:12px 16px;border-radius:10px;font-size:15px;font-weight:500;color:var(--vd);transition:var(--tr)}
+.mobile-menu a:hover{background:var(--vc)}
+.mobile-menu .btn-wpp{background:#25D366;color:#fff;text-align:center;margin-top:8px;justify-content:center;display:flex;gap:8px;border-radius:10px}
+
+/* HERO */
+.hero{min-height:100vh;background:radial-gradient(ellipse at 20% 50%,rgba(141,198,63,.18) 0%,transparent 55%),radial-gradient(ellipse at 80% 20%,rgba(82,183,136,.15) 0%,transparent 50%),linear-gradient(160deg,#1B4332 0%,#2D6A4F 55%,#1B4332 100%);display:flex;align-items:center;justify-content:center;padding:100px 24px 60px;position:relative;overflow:hidden}
+.hero::before{content:'🌿';position:absolute;top:-10px;left:-20px;font-size:220px;opacity:.06;transform:rotate(-30deg);pointer-events:none;line-height:1}
+.hero::after{content:'🌿';position:absolute;bottom:-20px;right:-20px;font-size:220px;opacity:.06;transform:rotate(150deg);pointer-events:none;line-height:1}
+.hero-content{max-width:640px;text-align:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(141,198,63,.18);color:var(--vl);border:1px solid rgba(141,198,63,.35);padding:7px 18px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:24px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.3rem,6vw,3.8rem);color:#fff;line-height:1.12;margin-bottom:18px}
+.hero h1 em{font-style:italic;color:var(--vl)}
+.hero p{font-size:clamp(.95rem,2.5vw,1.08rem);color:rgba(255,255,255,.78);line-height:1.75;margin-bottom:40px;max-width:500px;margin-left:auto;margin-right:auto}
+
+/* BOTÕES HERO – SEQUÊNCIA VERTICAL */
+.hero-actions{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.btn-hero{display:flex;align-items:center;gap:12px;padding:15px 30px;border-radius:14px;font-size:15px;font-weight:700;text-decoration:none;transition:var(--tr);cursor:pointer;border:none;width:100%;max-width:400px;justify-content:center;font-family:'Poppins',sans-serif;letter-spacing:.2px}
+.btn-hero .bi{font-size:20px}
+.bh-wpp{background:#25D366;color:#fff;box-shadow:0 4px 18px rgba(37,211,102,.35)}
+.bh-wpp:hover{background:#1ebe5a;transform:translateY(-2px);box-shadow:0 8px 28px rgba(37,211,102,.45)}
+.bh-res{background:var(--vl);color:var(--vd);box-shadow:0 4px 18px rgba(141,198,63,.35)}
+.bh-res:hover{background:#9dd045;transform:translateY(-2px);box-shadow:0 8px 28px rgba(141,198,63,.45)}
+.bh-men{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.bh-men:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.bh-loc{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.2)}
+.bh-loc:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+.bh-hor{background:rgba(255,255,255,.05);color:rgba(255,255,255,.88);border:1.5px solid rgba(255,255,255,.13)}
+.bh-hor:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+
+.hero-stats{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-top:40px;padding-top:30px;border-top:1px solid rgba(255,255,255,.12)}
+.hero-stat strong{display:block;font-size:22px;color:var(--vl);font-weight:800}
+.hero-stat span{font-size:12px;color:rgba(255,255,255,.6)}
+
+/* SEÇÕES */
+section{padding:80px 24px}
+.container{max-width:1100px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:52px}
+.section-label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--vl);margin-bottom:12px;background:var(--vd);padding:5px 14px;border-radius:100px}
+.section-header h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--vd);margin-bottom:14px}
+.section-header p{font-size:15.5px;color:var(--gz);max-width:520px;margin:0 auto;line-height:1.75}
+
+/* MENU */
+#menu{background:var(--bg)}
+.menu-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:40px}
+.tab-btn{padding:9px 20px;border-radius:100px;border:1.5px solid var(--gb);background:#fff;font-size:13.5px;font-weight:500;cursor:pointer;transition:var(--tr);color:var(--gz);font-family:'Poppins',sans-serif}
+.tab-btn.active,.tab-btn:hover{background:var(--vd);color:#fff;border-color:var(--vd)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.menu-card{background:#fff;border-radius:var(--rd);overflow:hidden;box-shadow:var(--sh);transition:var(--tr);border:1px solid rgba(141,198,63,.15)}
+.menu-card:hover{transform:translateY(-5px);box-shadow:var(--shh)}
+.menu-card-img{height:165px;display:flex;align-items:center;justify-content:center;font-size:58px}
+.menu-card-body{padding:16px 18px 20px}
+.menu-card-badge{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:3px 10px;border-radius:100px;margin-bottom:8px}
+.bp{background:#E8F5E9;color:#1B5E20}.bs{background:#F1F8E9;color:#33691E}
+.bq{background:#FFF3E0;color:#E65100}.bso{background:#FCE4EC;color:#880E4F}.bb{background:#E0F2F1;color:#004D40}
+.menu-card h3{font-size:15px;font-weight:700;margin-bottom:5px;color:var(--vd)}
+.menu-card p{font-size:13px;color:var(--gz);line-height:1.55}
+.menu-card-price{margin-top:12px;font-size:14px;font-weight:700;color:var(--vm)}
+.mpn{font-size:11px;color:var(--gz);font-weight:400}
+
+/* RESERVA */
+#reserva{background:var(--bge)}
+.reserva-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.reserva-info h3{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:16px;color:var(--vd)}
+.reserva-info p{font-size:15px;color:var(--gz);line-height:1.75;margin-bottom:24px}
+.reserva-dests{display:flex;flex-direction:column;gap:14px}
+.di{display:flex;align-items:flex-start;gap:12px;font-size:14px}
+.di-ico{width:40px;height:40px;border-radius:10px;flex-shrink:0;background:var(--vc);display:flex;align-items:center;justify-content:center;font-size:18px}
+.form-card{background:#fff;border-radius:var(--rd);padding:32px;border:1px solid rgba(141,198,63,.25);box-shadow:var(--sh)}
+.form-card h4{font-size:18px;font-weight:700;margin-bottom:24px;color:var(--vd)}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--vd)}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid var(--gb);background:var(--bg);font-family:'Poppins',sans-serif;font-size:14px;color:var(--tx);transition:var(--tr);outline:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--vl);box-shadow:0 0 0 3px rgba(141,198,63,.18)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn-form{width:100%;padding:13px;border-radius:12px;background:var(--vd);color:#fff;border:none;font-size:15px;font-weight:700;cursor:pointer;transition:var(--tr);font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-form:hover{background:var(--vm);transform:translateY(-1px);box-shadow:0 6px 20px rgba(27,67,50,.3)}
+.form-success{display:none;text-align:center;padding:24px;background:var(--vc);border-radius:12px;color:var(--vd);font-weight:600}
+
+/* LOCALIZAÇÃO */
+#localizacao{background:var(--bg)}
+.local-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.map-box{border-radius:var(--rd);overflow:hidden;box-shadow:var(--sh);height:400px;border:2px solid rgba(141,198,63,.3)}
+.map-box iframe{width:100%;height:100%;border:none}
+.local-cards{display:flex;flex-direction:column;gap:16px}
+.local-card{background:#fff;border-radius:var(--rs);padding:18px 20px;border:1px solid rgba(141,198,63,.2);display:flex;gap:14px;align-items:flex-start;box-shadow:0 2px 12px rgba(27,67,50,.06)}
+.lci{width:44px;height:44px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.lc1{background:var(--vc)}.lc2{background:#D8F3DC}.lc3{background:#FFF8E1}.lc4{background:#F3E5F5}
+.local-card h4{font-size:14px;font-weight:700;margin-bottom:4px;color:var(--vd)}
+.local-card p{font-size:13px;color:var(--gz);line-height:1.55}
+.local-card a{color:var(--vm);text-decoration:none;font-weight:600}
+.local-card a:hover{text-decoration:underline}
+
+/* FUNCIONAMENTO */
+#funcionamento{background:var(--bge)}
+.func-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.func-card{background:#fff;border-radius:var(--rd);padding:28px 20px;text-align:center;border:1.5px solid rgba(141,198,63,.2);transition:var(--tr)}
+.func-card:hover{border-color:var(--vl);transform:translateY(-3px);box-shadow:var(--shh)}
+.func-card.dest{background:var(--vd);border-color:var(--vd)}
+.func-card.fech{opacity:.5}
+.func-card .fci{font-size:34px;margin-bottom:10px;display:block}
+.func-card h4{font-size:15px;font-weight:700;margin-bottom:6px;color:var(--vd)}
+.func-card.dest h4{color:#fff}
+.func-card .hor{font-size:22px;font-weight:800;color:var(--vm);margin:8px 0}
+.func-card.dest .hor{color:var(--vl)}
+.func-card p{font-size:13px;color:var(--gz)}
+.func-card.dest p{color:rgba(255,255,255,.7)}
+
+/* BANNER FERIADO */
+.feriado-banner{margin-top:32px;background:#fff;border-radius:var(--rd);border:2px solid var(--vl);padding:36px 28px;text-align:center;box-shadow:var(--sh)}
+.feriado-banner .fbi{font-size:48px;margin-bottom:12px}
+.feriado-banner h3{font-size:1.15rem;color:var(--vd);font-weight:700;margin-bottom:10px}
+.fb-dest{font-size:1.05rem;color:var(--tx);font-weight:500;line-height:1.65;margin-bottom:20px}
+.fb-dest strong{color:var(--vm);font-weight:800}
+.feriado-ends{display:flex;flex-direction:column;gap:10px;max-width:380px;margin:0 auto}
+.fend{display:flex;align-items:center;gap:10px;background:var(--vc);border-radius:100px;padding:11px 22px;font-size:14px;font-weight:600;color:var(--vd);border:1px solid rgba(141,198,63,.3)}
+
+/* PRECOS */
+.preco-section{margin-top:40px;background:var(--vd);border-radius:var(--rd);padding:36px 32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.preco-section h3{font-size:1.2rem;color:#fff;font-weight:700}
+.preco-section p{font-size:14px;color:rgba(255,255,255,.65);margin-top:4px}
+.preco-lista{display:flex;flex-wrap:wrap;gap:14px}
+.preco-item{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 20px;text-align:center;min-width:120px;border:1px solid rgba(141,198,63,.25)}
+.preco-item strong{display:block;font-size:22px;color:var(--vl);font-weight:800}
+.preco-item span{font-size:12px;color:rgba(255,255,255,.65)}
+
+/* DEPOIMENTOS */
+#depoimentos{background:var(--bg)}
+.dep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.dep-card{background:#fff;border-radius:var(--rd);padding:24px;box-shadow:var(--sh);border:1px solid rgba(141,198,63,.15)}
+.dep-stars{color:#F59E0B;font-size:16px;margin-bottom:12px}
+.dep-text{font-size:14px;color:var(--gz);line-height:1.65;margin-bottom:18px;font-style:italic}
+.dep-author{display:flex;align-items:center;gap:10px}
+.dep-av{width:40px;height:40px;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center}
+.dep-author strong{font-size:14px;font-weight:700;color:var(--vd)}
+.dep-author span{display:block;font-size:12px;color:var(--gz)}
+
+/* WPP FLOAT */
+.wpp-float{position:fixed;bottom:28px;right:28px;z-index:9999;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 6px 24px rgba(37,211,102,.5);text-decoration:none;transition:var(--tr);animation:pwpp 2.5s infinite}
+.wpp-float:hover{transform:scale(1.12)}
+@keyframes pwpp{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.5)}50%{box-shadow:0 6px 32px rgba(37,211,102,.7),0 0 0 10px rgba(37,211,102,.1)}}
+
+/* SCROLL TOP */
+.scroll-top{position:fixed;bottom:104px;right:28px;z-index:9998;background:var(--vd);color:#fff;width:46px;height:46px;border-radius:12px;display:none;align-items:center;justify-content:center;font-size:20px;cursor:pointer;border:none;box-shadow:var(--sh);transition:var(--tr)}
+.scroll-top.show{display:flex}
+.scroll-top:hover{background:var(--vm);transform:translateY(-2px)}
+
+/* TOAST */
+.toast{position:fixed;bottom:36px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--vd);color:#fff;padding:12px 26px;border-radius:100px;font-size:14px;z-index:9999;transition:.4s ease;pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* FOOTER */
+footer{background:#0F2518;color:rgba(255,255,255,.7);padding:56px 24px 28px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .logo{margin-bottom:16px}
+.footer-brand .logo-text strong{color:#fff}
+.footer-brand p{font-size:14px;line-height:1.75;max-width:280px}
+.footer-col h5{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--vl);margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-col ul a{text-decoration:none;font-size:14px;color:rgba(255,255,255,.6);transition:var(--tr)}
+.footer-col ul a:hover{color:var(--vl)}
+.soc-links{display:flex;gap:10px;margin-top:16px}
+.soc-links a{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.07);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;text-decoration:none;transition:var(--tr)}
+.soc-links a:hover{background:var(--vm)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;text-align:center;font-size:12.5px;color:rgba(255,255,255,.35)}
+
+/* RESPONSIVO */
+@media(max-width:900px){.nav-links{display:none}.hamburger{display:flex}.reserva-wrap{grid-template-columns:1fr}.local-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.map-box{height:280px}}
+@media(max-width:600px){section{padding:56px 16px}.form-row{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.preco-section{flex-direction:column}.btn-hero{max-width:100%}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">🌿</div>
+      <div class="logo-text">
+        <strong>Salsa Brasileira</strong>
+        <span>Teresópolis · RJ</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#menu">Cardápio</a></li>
+      <li><a href="#reserva">Reservas</a></li>
+      <li><a href="#localizacao">Localização</a></li>
+      <li><a href="#funcionamento">Horários</a></li>
+      <li><a href="#depoimentos">Avaliações</a></li>
+      <li><a href="https://wa.me/5521999999999?text=Olá!%20Vim%20pelo%20site%20da%20Salsa%20Brasileira!" target="_blank" class="btn-wpp">💬 WhatsApp</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MENU MOBILE -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#menu" onclick="closeMenu()">🍽️ Cardápio</a>
+  <a href="#reserva" onclick="closeMenu()">📅 Reservas</a>
+  <a href="#localizacao" onclick="closeMenu()">📍 Localização</a>
+  <a href="#funcionamento" onclick="closeMenu()">🕐 Horários</a>
+  <a href="#depoimentos" onclick="closeMenu()">⭐ Avaliações</a>
+  <a href="https://wa.me/5521999999999" target="_blank" class="btn-wpp">💬 Falar no WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Gastronomia Brasileira Autêntica</div>
+    <h1>Bem-vindo à<br><em>Salsa Brasileira</em></h1>
+    <p>Self-service no peso com o melhor da culinária caseira brasileira. Buffet fresquinho, renovado a cada 30 minutos, direto para o seu prato.</p>
+
+    <!-- BOTÕES EM SEQUÊNCIA VERTICAL -->
+    <div class="hero-actions">
+      <a href="https://wa.me/5521999999999?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informações%20sobre%20a%20Salsa%20Brasileira!" target="_blank" class="btn-hero bh-wpp">
+        <span class="bi">💬</span> Falar no WhatsApp
+      </a>
+      <a href="#reserva" class="btn-hero bh-res">
+        <span class="bi">📅</span> Faça sua Reserva
+      </a>
+      <a href="#menu" class="btn-hero bh-men">
+        <span class="bi">🍽️</span> Ver Cardápio
+      </a>
+      <a href="#localizacao" class="btn-hero bh-loc">
+        <span class="bi">📍</span> Nossa Localização
+      </a>
+      <a href="#funcionamento" class="btn-hero bh-hor">
+        <span class="bi">🕐</span> Horário de Funcionamento
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>50+</strong><span>Pratos no buffet</span></div>
+      <div class="hero-stat"><strong>4.9★</strong><span>Google Avaliações</span></div>
+      <div class="hero-stat"><strong>15+</strong><span>Anos de tradição</span></div>
+      <div class="hero-stat"><strong>2 unidades</strong><span>Em Teresópolis</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">🍴 Cardápio</span>
+      <h2>O que tem hoje no buffet</h2>
+      <p>Pratos preparados diariamente com ingredientes frescos. Buffet renovado a cada 30 minutos!</p>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="filterMenu('todos',this)">🍽️ Todos</button>
+      <button class="tab-btn" onclick="filterMenu('proteina',this)">🥩Proteínas</button>
+      <button class="tab-btn" onclick="filterMenu('salada',this)">🥗 Saladas</button>
+      <button class="tab-btn" onclick="filterMenu('quente',this)">🍲 Pratos Quentes</button>
+      <button class="tab-btn" onclick="filterMenu('sobremesa',this)">🍮 Sobremesas</button>
+      <button class="tab-btn" onclick="filterMenu('bebida',this)">🥤 Bebidas</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- RESERVA -->
+<section id="reserva">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">📅 Reservas</span>
+      <h2>Reserve sua mesa</h2>
+      <p>Garanta seu lugar para almoço ou jantar. Atendemos grupos e eventos especiais.</p>
+    </div>
+    <div class="reserva-wrap">
+      <div class="reserva-info">
+        <h3>Por que reservar com antecedência?</h3>
+        <p>Nos fins de semana e feriados nossas unidades ficam lotadas! Faça sua reserva e garanta mesa sem espera para você, sua família ou grupo.</p>
+        <div class="reserva-dests">
+          <div class="di"><div class="di-ico">✅</div><div><strong>Sem espera na fila</strong><br><small style="color:var(--gz)">Mesa reservada e pronta para você</small></div></div>
+          <div class="di"><div class="di-ico">👥</div><div><strong>Grupos e eventos</strong><br><small style="color:var(--gz)">Atendemos grupos de até 80 pessoas</small></div></div>
+          <div class="di"><div class="di-ico">🎂</div><div><strong>Celebrações especiais</strong><br><small style="color:var(--gz)">Aniversários, confraternizações e mais</small></div></div>
+          <div class="di"><div class="di-ico">💬</div><div><strong>Confirme pelo WhatsApp</strong><br><small style="color:var(--gz)">Resposta rápida em até 30 minutos</small></div></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <h4>📋 Formulário de Reserva</h4>
+        <form id="reservaForm" onsubmit="submitReserva(event)">
+          <div class="fg"><label>Nome completo *</label><input type="text" id="nome" placeholder="Seu nome completo" required></div>
+          <div class="form-row">
+            <div class="fg"><label>WhatsApp *</label><input type="tel" id="telefone" placeholder="(21) 99999-9999" required></div>
+            <div class="fg"><label>Nº de pessoas *</label>
+              <select id="pessoas" required>
+                <option value="">Selecione</option>
+                <option>1 pessoa</option><option>2 pessoas</option><option>3 a 5 pessoas</option>
+                <option>6 a 10 pessoas</option><option>11 a 20 pessoas</option><option>Mais de 20</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg"><label>Unidade *</label>
+            <select id="unidade" required>
+              <option value="">Selecione a unidade</option>
+              <option>Av. Oliveira Botelho, 508 – Alto</option>
+              <option>Av. Delfim Moreira, 390 – Várzea</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="fg"><label>Data *</label><input type="date" id="data" required></div>
+            <div class="fg"><label>Horário preferido *</label>
+              <select id="horario" required>
+                <option value="">Selecione</option>
+                <option>11:00 – 11:30</option><option>11:30 – 12:00</option>
+                <option>12:00 – 12:30</option><option>12:30 – 13:00</option>
+                <option>13:00 – 13:30</option><option>13:30 – 14:00</option>
+                <option>18:00 – 19:00</option><option>19:00 – 20:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg"><label>Observações</label><textarea id="obs" rows="3" placeholder="Aniversário, intolerâncias alimentares, necessidades especiais..."></textarea></div>
+          <button type="submit" class="btn-form">📅 Confirmar Reserva via WhatsApp</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <div style="font-size:44px;margin-bottom:8px">🎉</div>
+          <strong>Reserva enviada com sucesso!</strong><br>
+          <span style="font-size:13px;font-weight:400">Em breve entraremos em contato pelo WhatsApp para confirmar.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section id="localizacao">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">📍 Localização</span>
+      <h2>Duas unidades em Teresópolis</h2>
+      <p>Fácil acesso, ambiente aconchegante e estacionamento nas duas unidades.</p>
+    </div>
+    <div class="local-grid">
+      <div class="map-box">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14781.29752906316!2d-42.98233!3d-22.41194!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x971e3ab7c3f8a1%3A0x3e5f9e2e6f5d5e8a!2sTeresópolis%2C%20RJ!5e0!3m2!1spt-BR!2sbr!4v1699999999999!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+      <div class="local-cards">
+        <div class="local-card"><div class="lci lc1">📍</div><div><h4>Unidade Alto</h4><p>Av. Oliveira Botelho, 508 – Alto<br>Teresópolis – RJ</p><a href="https://maps.google.com?q=Av+Oliveira+Botelho+508+Teresopolis" target="_blank">Ver no Google Maps →</a></div></div>
+        <div class="local-card"><div class="lci lc2">📍</div><div><h4>Unidade Várzea</h4><p>Av. Delfim Moreira, 390 – Várzea<br>Teresópolis – RJ</p><a href="https://maps.google.com?q=Av+Delfim+Moreira+390+Teresopolis" target="_blank">Ver no Google Maps →</a></div></div>
+        <div class="local-card"><div class="lci lc3">📞</div><div><h4>Telefone & WhatsApp</h4><p><a href="tel:+5521999999999">(21) 99999-9999</a><br><a href="https://wa.me/5521999999999" target="_blank">💬 Abrir WhatsApp</a></p></div></div>
+        <div class="local-card"><div class="lci lc4">🚗</div><div><h4>Estacionamento</h4><p>Estacionamento <strong>gratuito</strong> para clientes nas duas unidades.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCIONAMENTO -->
+<section id="funcionamento">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">🕐 Funcionamento</span>
+      <h2>Horários de atendimento</h2>
+      <p>Abertas todos os dias para servir você com o melhor da culinária brasileira.</p>
+    </div>
+    <div class="func-grid">
+      <div class="func-card"><span class="fci">📅</span><h4>Segunda a Sexta</h4><div class="hor">11h – 15h</div><p>Almoço executivo completo</p></div>
+      <div class="func-card dest"><span class="fci">🎉</span><h4>Sábado</h4><div class="hor">11h – 16h</div><p>Buffet especial de fim de semana</p></div>
+      <div class="func-card"><span class="fci">☀️</span><h4>Domingo</h4><div class="hor">11h – 15h</div><p>Feijoada completa aos domingos!</p></div>
+      <div class="func-card"><span class="fci">🍽️</span><h4>Jantar (Seg–Sáb)</h4><div class="hor">18h – 22h</div><p>À la carte e rodízio noturno</p></div>
+      <div class="func-card fech"><span class="fci">🚫</span><h4>Feriados</h4><div class="hor" style="font-size:16px;color:var(--gz)">Verificar</div><p>Consulte pelo WhatsApp</p></div>
+    </div>
+
+    <!-- BANNER FERIADO – ESTILO DA IMAGEM -->
+    <div class="feriado-banner">
+      <div class="fbi">📅</div>
+      <h3>Horário especial nos feriados</h3>
+      <p class="fb-dest">
+        Nos feriados nacionais nossas unidades estarão abertas das <strong>11h às 16h.</strong><br>
+        Consulte datas específicas pelo WhatsApp.
+      </p>
+      <div class="feriado-ends">
+        <div class="fend">📍 Av. Oliveira Botelho, 508 – Alto</div>
+        <div class="fend">📍 Av. Delfim Moreira, 390 – Várzea</div>
+      </div>
+    </div>
+
+    <div class="preco-section">
+      <div><h3>💰 Tabela de preços</h3><p>Self-service no peso · Bebidas não incluídas</p></div>
+      <div class="preco-lista">
+        <div class="preco-item"><strong>R$ 52,90</strong><span>Por kg</span></div>
+        <div class="preco-item"><strong>R$ 28,00</strong><span>Criança até 6 anos</span></div>
+        <div class="preco-item"><strong>R$ 38,00</strong><span>7–12 anos</span></div>
+        <div class="preco-item"><strong>R$ 18,90</strong><span>Suco Natural</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">⭐ Avaliações</span>
+      <h2>O que nossos clientes dizem</h2>
+      <p>Mais de 1.200 avaliações positivas no Google. Veja o que falam da Salsa Brasileira!</p>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card"><div class="dep-stars">★★★★★</div><p class="dep-text">"Melhor restaurante de Teresópolis! A variedade do buffet é incrível, sempre fresquinho e saboroso. A feijoada de domingo é imperdível!"</p><div class="dep-author"><div class="dep-av" style="background:var(--vc)">👩</div><div><strong>Ana Paula Ferreira</strong><span>Cliente há 3 anos · Google</span></div></div></div>
+      <div class="dep-card"><div class="dep-stars">★★★★★</div><p class="dep-text">"Vim com a família toda, éramos 12 pessoas. O atendimento foi excelente, ambiente limpo e aconchegante. Voltaremos com certeza!"</p><div class="dep-author"><div class="dep-av" style="background:#D8F3DC">👨</div><div><strong>Carlos Eduardo Lima</strong><span>Google · Há 2 semanas</span></div></div></div>
+      <div class="dep-card"><div class="dep-stars">★★★★★</div><p class="dep-text">"Preço justo, qualidade impecável. Adoro a salada de frutas e os doces caseiros. O suco de caju é de outro mundo!"</p><div class="dep-author"><div class="dep-av" style="background:#F1F8E9">👩</div><div><strong>Mariana Souza</strong><span>Google · Há 1 mês</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WPP FLOAT -->
+<a href="https://wa.me/5521999999999?text=Olá!%20Vim%20pelo%20site%20da%20Salsa%20Brasileira!" target="_blank" class="wpp-float" title="Fale conosco no WhatsApp">💬</a>
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Voltar ao topo">↑</button>
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#"><div class="logo-icon">🌿</div><div class="logo-text"><strong>Salsa Brasileira</strong><span style="color:rgba(255,255,255,.4)">Teresópolis · RJ</span></div></a>
+        <p>Há 15 anos levando o sabor autêntico da culinária brasileira para a sua mesa. Duas unidades para servir melhor você!</p>
+        <div class="soc-links"><a href="#" title="Instagram">📸</a><a href="#" title="Facebook">👍</a><a href="https://wa.me/5521999999999" target="_blank" title="WhatsApp">💬</a></div>
+      </div>
+      <div class="footer-col"><h5>Navegação</h5><ul><li><a href="#menu">Cardápio</a></li><li><a href="#reserva">Fazer Reserva</a></li><li><a href="#localizacao">Localização</a></li><li><a href="#funcionamento">Horários</a></li><li><a href="#depoimentos">Avaliações</a></li></ul></div>
+      <div class="footer-col"><h5>Contato</h5><ul><li><a href="tel:+5521999999999">(21) 99999-9999</a></li><li><a href="https://wa.me/5521999999999" target="_blank">WhatsApp</a></li><li><a href="#">Av. Oliveira Botelho, 508</a></li><li><a href="#">Av. Delfim Moreira, 390</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Salsa Brasileira Self-Service · Teresópolis – RJ · Todos os direitos reservados</p></div>
+  </div>
+</footer>
+
+<script>
+const pra<script>
+const pratos=[
+  {cat:'proteina',nome:'Picanha Grelhada',desc:'Picanha premium grelhada na brasa, suculenta e temperada no ponto certo',preco:'No peso',badge:'bp',label:'Proteína',img:'img/picanha.jpg'},
+
+  {cat:'proteina',nome:'Frango Assado',desc:'Frango caipira assado com ervas finas e alho, dourado e suculento',preco:'No peso',badge:'bp',label:'Proteína',img:'img/frango.jpg'},
+
+  {cat:'salada',nome:'Salada Verde Fresca',desc:'Mix de folhas, tomate cereja, pepino, cenoura ralada e azeitona',preco:'No peso',badge:'bs',label:'Salada',img:'img/salada.jpg'},
+
+  {cat:'sobremesa',nome:'Pudim de Leite',desc:'Pudim caseiro cremoso com calda de caramelo',preco:'No peso',badge:'bso',label:'Sobremesa',img:'img/pudim.jpg'}
+];
+
+// FUNÇÃO QUE TAVA FALTANDO (sim, era só isso mesmo)
+function renderMenu(cat){
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+
+  const filtrados = cat === 'todos' 
+    ? pratos 
+    : pratos.filter(p => p.cat === cat);
+
+  filtrados.forEach(p => {
+    const card = `
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="${p.img}" alt="${p.nome}" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-card-badge ${p.badge}">${p.label}</span>
+          <h3>${p.nome}</h3>
+          <p>${p.desc}</p>
+          <div class="menu-card-price">${p.preco}</div>
+        </div>
+      </div>
+    `;
+    grid.innerHTML += card;
+  });
+}
+
+function filterMenu(cat,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(cat);
+}
+
+// AGORA SIM, vai aparecer
+renderMenu('todos');
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>40);
+  document.getElementById('scrollTop').classList.toggle('show',scrollY>400);
+  if(scrollY>80)closeMenu();
+});
+
+document.getElementById('hamburger').addEventListener('click',function(){
+  this.classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+const di=document.getElementById('data');
+if(di){
+  const a=new Date();
+  a.setDate(a.getDate()+1);
+  di.min=a.toISOString().split('T')[0];
+}
+
+function submitReserva(e){
+  e.preventDefault();
+  const n=document.getElementById('nome').value,
+        t=document.getElementById('telefone').value,
+        p=document.getElementById('pessoas').value,
+        u=document.getElementById('unidade').value,
+        d=document.getElementById('data').value,
+        h=document.getElementById('horario').value,
+        o=document.getElementById('obs').value;
+
+  const msg=encodeURIComponent(`🌿 *RESERVA – Salsa Brasileira*\n\n👤 *Nome:* ${n}\n📞 *Tel:* ${t}\n👥 *Pessoas:* ${p}\n🏠 *Unidade:* ${u}\n📅 *Data:* ${d}\n🕐 *Horário:* ${h}\n📝 *Obs:* ${o||'Nenhuma'}`);
+
+  window.open(`https://wa.me/5521999999999?text=${msg}`,'_blank');
+
+  document.getElementById('reservaForm').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+
+  showToast('✅ Reserva enviada pelo WhatsApp!');
+
+  setTimeout(()=>{
+    document.getElementById('reservaForm').style.display='block';
+    document.getElementById('formSuccess').style.display='none';
+    document.getElementById('reservaForm').reset();
+  },7000);
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+</script>
+function filterMenu(cat,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');renderMenu(cat);
+}
+renderMenu('todos');
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',scrollY>40);
+  document.getElementById('scrollTop').classList.toggle('show',scrollY>400);
+  if(scrollY>80)closeMenu();
+});
+document.getElementById('hamburger').addEventListener('click',function(){
+  this.classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+function closeMenu(){
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+const di=document.getElementById('data');
+if(di){const a=new Date();a.setDate(a.getDate()+1);di.min=a.toISOString().split('T')[0];}
+
+function submitReserva(e){
+  e.preventDefault();
+  const n=document.getElementById('nome').value,t=document.getElementById('telefone').value,
+    p=document.getElementById('pessoas').value,u=document.getElementById('unidade').value,
+    d=document.getElementById('data').value,h=document.getElementById('horario').value,
+    o=document.getElementById('obs').value;
+  const msg=encodeURIComponent(`🌿 *RESERVA – Salsa Brasileira*\n\n👤 *Nome:* ${n}\n📞 *Tel:* ${t}\n👥 *Pessoas:* ${p}\n🏠 *Unidade:* ${u}\n📅 *Data:* ${d}\n🕐 *Horário:* ${h}\n📝 *Obs:* ${o||'Nenhuma'}`);
+  window.open(`https://wa.me/5521999999999?text=${msg}`,'_blank');
+  document.getElementById('reservaForm').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+  showToast('✅ Reserva enviada pelo WhatsApp!');
+  setTimeout(()=>{
+    document.getElementById('reservaForm').style.display='block';
+    document.getElementById('formSuccess').style.display='none';
+    document.getElementById('reservaForm').reset();
+  },7000);
+}
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+</script>
+</body>
+</html>
+ENDDOC
+echo "ok"
